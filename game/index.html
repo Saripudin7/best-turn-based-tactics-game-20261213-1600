@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — Ashen Vale</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brand-mark" aria-hidden="true">◆</div>
+    <div>
+      <h1>EMBERFALL TACTICS</h1>
+      <p id="map-line">Ashen Vale · Map 1 of 2 · Defeat the Cinder Host</p>
+    </div>
+  </div>
+  <div id="turn-order-wrap">
+    <span id="turn-order-label">TURN ORDER</span>
+    <div id="turn-order" aria-label="Turn order"></div>
+  </div>
+  <div id="round-box">
+    <span id="phase-label">PLAYER PHASE</span>
+    <strong id="round-label">Round 1</strong>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="864" height="648" tabindex="0"
+      aria-label="Tactics board. Click a unit, then a blue tile to move or a red-ringed enemy to attack."></canvas>
+    <div id="banner" class="hidden">
+      <h2 id="banner-title">VICTORY</h2>
+      <p id="banner-text">The vale is quiet again.</p>
+      <button id="banner-button" type="button">Next map ▸</button>
+    </div>
+    <div id="hint-bar">
+      <span><b>Click</b> unit → blue tile moves · red ring attacks</span>
+      <span><b>Tab</b> next unit</span><span><b>1–3</b> ability</span>
+      <span><b>Space</b> end turn</span><span><b>Esc</b> cancel</span>
+    </div>
+  </section>
+
+  <aside id="side">
+    <section id="objective-card" class="card">
+      <h2>OBJECTIVE</h2>
+      <p id="objective-text">Defeat all 6 Cinder Host units. Forest +20 evade, hills +15 hit, ruins +2 guard.</p>
+      <div id="force-bars">
+        <div class="force-row"><span class="force-name ember">Ember Pact</span>
+          <div class="force-track"><div id="force-player" class="force-fill ember"></div></div>
+          <b id="force-player-n">5</b></div>
+        <div class="force-row"><span class="force-name cinder">Cinder Host</span>
+          <div class="force-track"><div id="force-enemy" class="force-fill cinder"></div></div>
+          <b id="force-enemy-n">6</b></div>
+      </div>
+    </section>
+
+    <section id="unit-card" class="card">
+      <div id="unit-head">
+        <div id="unit-portrait" aria-hidden="true">♞</div>
+        <div>
+          <h2 id="unit-name">Select a unit</h2>
+          <p id="unit-class">Your five heroes wait for orders.</p>
+        </div>
+        <div id="unit-hp-box"><strong id="unit-hp">–</strong><span>HP</span></div>
+      </div>
+      <div id="unit-stats"></div>
+      <div id="ability-row"></div>
+      <div id="preview" class="hidden"></div>
+    </section>
+
+    <section id="log-card" class="card">
+      <h2>COMBAT LOG</h2>
+      <ol id="combat-log"></ol>
+    </section>
+
+    <div id="actions">
+      <button id="end-turn" type="button">End Turn ⏭</button>
+      <button id="restart" type="button">↺ Restart map</button>
+      <button id="sound" type="button" aria-pressed="true">♪ Sound on</button>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
